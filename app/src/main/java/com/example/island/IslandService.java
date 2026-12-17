@@ -10,7 +10,7 @@ public class IslandService extends AccessibilityService {
  private MediaController media(){try{List<MediaController> a=getSystemService(MediaSessionManager.class).getActiveSessions(new ComponentName(this,NoteService.class));for(MediaController m:a)if(playing(m))return m;return a.isEmpty()?null:a.get(0);}catch(SecurityException e){return null;}}
  private boolean playing(MediaController m){PlaybackState s=m.getPlaybackState();return s!=null&&s.getState()==PlaybackState.STATE_PLAYING;}
  void showNote(String s){note=s;handler.removeCallbacks(clearNote);handler.postDelayed(clearNote,5000);refresh();}
- void startTimer(int m){cancelTimer();timerEnd=SystemClock.elapsedRealtime()+m*60000L;AlarmManager a=getSystemService(AlarmManager.class);if(android.os.Build.VERSION.SDK_INT<31||a.canScheduleExactAlarms())a.setExact(AlarmManager.ELAPSED_REALTIME_WAKEUP,timerEnd,"island-timer",alarm,handler);else a.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP,timerEnd,"island-timer",alarm,handler);}
+ void startTimer(int m){cancelTimer();timerEnd=SystemClock.elapsedRealtime()+m*60000L;AlarmManager a=getSystemService(AlarmManager.class);if(android.os.Build.VERSION.SDK_INT<31||a.canScheduleExactAlarms())a.setExact(AlarmManager.ELAPSED_REALTIME_WAKEUP,timerEnd,"island-timer",alarm,handler);else a.set(AlarmManager.ELAPSED_REALTIME_WAKEUP,timerEnd,"island-timer",alarm,handler);}
  private void cancelTimer(){getSystemService(AlarmManager.class).cancel(alarm);timerEnd=0;stopRing();}
  private void timerDone(){timerEnd=0;ring=RingtoneManager.getRingtone(this,RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM));if(ring!=null)ring.play();refresh();}
  private void stopRing(){if(ring!=null)ring.stop();ring=null;}
