@@ -3,11 +3,11 @@ android {
     namespace 'com.example.island'
     compileSdk 35
     defaultConfig {
-        applicationId 'com.example.island'
+        applicationId 'com.utturkar.island'
         minSdk 26
         targetSdk 33
-        versionCode 2
-        versionName '1.1'
+        versionCode 3
+        versionName '1.2'
     }
     signingConfigs {
         debug {
@@ -16,9 +16,7 @@ android {
         }
     }
     buildTypes {
-        debug {
-            signingConfig signingConfigs.debug
-        }
+        debug { signingConfig signingConfigs.debug }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
